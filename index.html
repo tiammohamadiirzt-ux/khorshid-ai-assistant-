@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستیار هوشمند خورشید</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f3f5fa;
+ color:#26334a;
+}
+header{
+ background:linear-gradient(135deg,#183b66,#3978a8);
+ color:white;
+ padding:25px 18px;
+ text-align:center;
+}
+header h1{margin:0 0 10px;font-size:25px}
+header p{margin:0;font-size:14px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.info{
+ background:white;padding:18px;border-radius:14px;
+ margin-bottom:20px;box-shadow:0 3px 12px #0000000c;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;padding:22px;border-radius:15px;
+ box-shadow:0 3px 12px #0000000c;
+ border:1px solid #e8edf4;
+}
+.card h3{margin-top:0;color:#245b86;font-size:17px}
+.card p{font-size:13px;line-height:2;color:#64748b}
+button{
+ background:#245f91;color:white;border:0;border-radius:9px;
+ padding:11px 18px;cursor:pointer;font-size:14px;
+}
+textarea,input{
+ width:100%;padding:13px;border:1px solid #d6deea;
+ border-radius:9px;font-family:inherit;font-size:14px;
+ margin:8px 0;
+}
+footer{text-align:center;padding:25px;color:#778399;font-size:12px}
+#answer{white-space:pre-wrap;line-height:2}
+</style>
+</head>
+<body>
+
+<header>
+<h1>☀️ دستیار هوشمند خورشید</h1>
+<p>سامانه مدیریت و پشتیبانی معاونت آموزشی</p>
+<p>سال تحصیلی ۱۴۰۵–۱۴۰۶</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+<strong>به سامانه معاونت آموزشی دبستان دخترانه خورشید خوش آمدید.</strong>
+<p>این سامانه برای ساماندهی امور آموزشی دوره اول و دوم دبستان طراحی شده است.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>📅 تقویم اجرایی</h3>
+<p>برنامه‌ریزی فعالیت‌ها، مناسبت‌ها و پیگیری امور آموزشی.</p>
+<button onclick="showSection('calendar')">ورود به بخش</button>
+</div>
+
+<div class="card">
+<h3>📁 فرم‌ها و مستندات</h3>
+<p>دسترسی به فرم‌های اداری، آموزشی و گزارش‌های مدرسه.</p>
+<button onclick="showSection('forms')">ورود به بخش</button>
+</div>
+
+<div class="card">
+<h3>📝 مکاتبات اداری</h3>
+<p>تهیه پیش‌نویس نامه‌ها و گزارش‌های رسمی.</p>
+<button onclick="showSection('letters')">ورود به بخش</button>
+</div>
+
+<div class="card">
+<h3>📊 ارزشیابی آموزشی</h3>
+<p>بررسی عملکرد آموزشی و برنامه‌های بهبود.</p>
+<button onclick="showSection('evaluation')">ورود به بخش</button>
+</div>
+
+<div class="card">
+<h3>👥 جلسات و صورت‌جلسه‌ها</h3>
+<p>ثبت دستورجلسه، مصوبات و پیگیری اقدامات.</p>
+<button onclick="showSection('meetings')">ورود به بخش</button>
+</div>
+
+<div class="card">
+<h3>💡 دستیار هوشمند</h3>
+<p>طرح پرسش و دریافت کمک برای امور معاونت آموزشی.</p>
+<button onclick="showSection('assistant')">شروع گفتگو</button>
+</div>
+
+</div>
+
+<div class="info" id="workspace" style="margin-top:22px">
+<h3>بخش انتخاب‌شده</h3>
+<p>برای شروع، یکی از بخش‌های بالا را انتخاب کنید.</p>
+</div>
+
+</div>
+
+<footer>
+دبستان دخترانه خورشید | سامانه اختصاصی معاونت آموزشی
+</footer>
+
+<script>
+function showSection(section){
+ const names={
+ calendar:"تقویم اجرایی",
+ forms:"فرم‌ها و مستندات",
+ letters:"مکاتبات اداری",
+ evaluation:"ارزشیابی آموزشی",
+ meetings:"جلسات و صورت‌جلسه‌ها",
+ assistant:"دستیار هوشمند"
+ };
+ let area=document.getElementById("workspace");
+ area.innerHTML="<h3>"+names[section]+"</h3>";
+
+ if(section==="assistant"){
+ area.innerHTML+=`
+ <p>درخواست خود را بنویسید:</p>
+ <textarea id="question" rows="4" placeholder="مثلاً برای جلسه شورای آموزگاران دستورجلسه بنویس..."></textarea>
+ <button onclick="askAssistant()">ثبت درخواست</button>
+ <div id="answer"></div>`;
+ }else{
+ area.innerHTML+=`<p>این بخش در نسخه‌های بعدی تکمیل خواهد شد.</p>`;
+ }
+}
+function askAssistant(){
+ const q=document.getElementById("question").value.trim();
+ if(!q){alert("لطفاً درخواست خود را بنویسید.");return;}
+ document.getElementById("answer").innerText=
+ "درخواست شما ثبت شد:\n"+q+
+ "\n\nبرای دریافت پاسخ هوشمند، باید سرویس هوش مصنوعی به سامانه متصل شود.";
+}
+</script>
+
+</body>
+</html>
